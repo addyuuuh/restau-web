@@ -1,0 +1,766 @@
+/* ==========================================================================
+   Lepp · Alder-Fire Dining Room, Haapsalu
+   Visual world: Warm candlelit espresso-peat, cotton parchment, burgundy wine,
+   burnished brass hairlines, Cormorant Garamond + Source Sans 3, centered
+   literary masthead, double-ruled printed paper menu cards.
+   ========================================================================== */
+
+:root {
+  --peat: #1D1815;            /* Warm candlelit espresso-charcoal */
+  --peat-2: #26201C;          /* Deeper elevated dining room tone */
+  --parchment: #F6F1E7;       /* Cotton menu paper */
+  --oat: #ECE4D5;             /* Soft oat-sand secondary band */
+  --paper-rule: #CBBFA9;      /* Printed menu hairline */
+  --ink: #241D18;             /* Warm espresso ink (>13:1 on parchment) */
+  --ink-muted: #584B41;       /* Aged sepia secondary text (~7:1) */
+  --wine: #6E242E;            /* Deep burgundy dining room ribbon */
+  --wine-dark: #541A22;
+  --brass: #B5945B;           /* Candlelit brass accents on dark peat */
+  --brass-ink: #7C602D;       /* Accessible muted brass text on parchment */
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 3-size body discipline below hero */
+  --text-heading: clamp(2rem, 3.2vw, 2.85rem);
+  --text-body: 1.03rem;
+  --text-sm: 0.875rem;
+
+  /* Exempt hero & masthead */
+  --text-hero: clamp(2.8rem, 5.8vw, 5.15rem);
+  --text-page: clamp(2.4rem, 4.4vw, 3.8rem);
+
+  --max-w: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--parchment);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; font-size: var(--text-body); color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.container {
+  width: min(100%, var(--max-w));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.narrow {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Typography */
+.d-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.d-page {
+  font-family: var(--font-display);
+  font-size: var(--text-page);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.d-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.d-item {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.prose {
+  color: var(--ink-muted);
+  max-width: 58ch;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.brass-rule {
+  display: block;
+  width: 56px;
+  height: 1px;
+  background-color: var(--brass);
+  margin-inline: auto;
+}
+
+/* Classic Fine-Dining Buttons */
+.btn-dine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 2.15rem;
+  border: 1px solid var(--brass);
+  background-color: transparent;
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.btn-dine:hover {
+  background-color: var(--brass);
+  color: var(--peat);
+}
+
+.btn-dine--wine {
+  background-color: var(--wine);
+  border-color: var(--wine);
+  color: var(--parchment);
+}
+
+.btn-dine--wine:hover {
+  background-color: var(--wine-dark);
+  border-color: var(--wine-dark);
+  color: #FFFFFF;
+}
+
+.btn-dine--ink {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-dine--ink:hover {
+  background-color: var(--ink);
+  color: var(--parchment);
+}
+
+/* ==========================================================================
+   Symmetrical Centered Literary Masthead Header
+   ========================================================================== */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--peat);
+  color: var(--parchment);
+  border-bottom: 1px solid rgba(181, 148, 91, 0.25);
+}
+
+.masthead__inner {
+  width: min(100%, var(--max-w));
+  margin-inline: auto;
+  padding: 1.05rem var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.masthead__left,
+.masthead__right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.masthead__right { justify-content: flex-end; }
+
+.masthead__link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: rgba(246, 241, 231, 0.84);
+  white-space: nowrap;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.masthead__link:hover,
+.masthead__link[aria-current="page"] {
+  color: var(--parchment);
+  border-bottom-color: var(--brass);
+}
+
+.masthead__wordmark {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--parchment);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lang-wine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--text-sm);
+}
+
+.lang-wine button {
+  background: transparent;
+  border: 0;
+  padding: 2px 5px;
+  font-size: var(--text-sm);
+  color: rgba(246, 241, 231, 0.62);
+}
+
+.lang-wine button[aria-pressed="true"] {
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.mob-trigger {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(181, 148, 91, 0.4);
+  color: var(--parchment);
+  padding: 6px 10px;
+}
+
+.mob-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--peat);
+  color: var(--parchment);
+  padding: 1.5rem var(--gutter) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms var(--ease), visibility 220ms var(--ease);
+}
+
+.mob-sheet.is-open { opacity: 1; visibility: visible; }
+.mob-sheet__top { display: flex; justify-content: space-between; align-items: center; }
+.mob-sheet__links { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.mob-sheet__links a { font-family: var(--font-display); font-size: 2.2rem; }
+
+/* ==========================================================================
+   Framed Candlelit Dining Cover Hero (double-hairline botanical arch)
+   ========================================================================== */
+.cover-hero {
+  position: relative;
+  background-color: var(--peat);
+  color: var(--parchment);
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--gutter) clamp(4.5rem, 8vw, 7rem);
+  overflow: hidden;
+}
+
+.cover-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.42;
+  z-index: 0;
+}
+
+.cover-frame {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  border: 1px solid rgba(181, 148, 91, 0.52);
+  padding: 8px;
+}
+
+.cover-frame__inner {
+  border: 1px solid rgba(181, 148, 91, 0.28);
+  background: rgba(29, 24, 21, 0.62);
+  backdrop-filter: blur(2px);
+  padding: clamp(3.5rem, 7vw, 6.25rem) clamp(1.5rem, 5vw, 4rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cover-emblem {
+  width: 118px;
+  height: 118px;
+  color: var(--brass);
+}
+
+.cover-hero__sub {
+  max-width: 58ch;
+  color: rgba(246, 241, 231, 0.84);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+/* Burgundy Hours & Location Ribbon */
+.wine-ribbon {
+  background-color: var(--wine);
+  color: var(--parchment);
+  padding-block: 1rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  letter-spacing: 0.03em;
+}
+
+.wine-ribbon__inner {
+  width: min(100%, var(--max-w));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+}
+
+.wine-ribbon a:hover { text-decoration: underline; }
+
+/* Monograph Philosophy & Pantry Columns */
+.section {
+  padding-block: clamp(5.75rem, 9.5vw, 9.5rem);
+}
+
+.section--oat { background-color: var(--oat); }
+.section--peat { background-color: var(--peat); color: var(--parchment); }
+
+.story-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.pantry-trio {
+  margin-top: clamp(4rem, 7vw, 6rem);
+  padding-top: clamp(3rem, 5vw, 4rem);
+  border-top: 1px solid var(--paper-rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3vw, 2.75rem);
+  text-align: center;
+}
+
+.pantry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pantry-item__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--paper-rule);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Authentic Double-Ruled Printed Paper Menu Sheet
+   ========================================================================== */
+.menu-sheet {
+  width: min(100%, 880px);
+  margin-inline: auto;
+  background-color: #FCF9F3;
+  border: 1px solid var(--paper-rule);
+  outline: 1px solid var(--paper-rule);
+  outline-offset: -9px;
+  padding: clamp(2.25rem, 5vw, 4.25rem) clamp(1.5rem, 4.5vw, 4rem);
+}
+
+.menu-sheet__head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.menu-tab {
+  background: transparent;
+  border: 0;
+  padding: 0 0 4px 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  position: relative;
+}
+
+.menu-tab[aria-selected="true"] {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.menu-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -0.9rem;
+  height: 2px;
+  background-color: var(--wine);
+}
+
+.dish-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.dish-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dish-row[hidden] { display: none; }
+
+.dish-row__top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.dish-row__name {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dish-row__dots {
+  flex: 1 1 auto;
+  border-bottom: 1px dotted #B7A991;
+  transform: translateY(-4px);
+  min-width: 24px;
+}
+
+.dish-row__price {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dish-row__desc {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--ink-muted);
+}
+
+.menu-sheet__foot {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--paper-rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Private Oak Cellar Split */
+.cellar-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.cellar-art {
+  background-color: var(--peat);
+  padding: 2rem;
+  border: 1px solid rgba(181, 148, 91, 0.3);
+}
+
+.cellar-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+/* Subpage Intro */
+.page-band {
+  background-color: var(--peat);
+  color: var(--parchment);
+  padding: clamp(3rem, 5.5vw, 4.75rem) var(--gutter);
+  text-align: center;
+  border-bottom: 1px solid rgba(181, 148, 91, 0.35);
+}
+
+.page-band p {
+  max-width: 54ch;
+  margin: 0.9rem auto 0;
+  color: rgba(246, 241, 231, 0.8);
+}
+
+/* Reservations Layout */
+.reserve-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.reserve-paper {
+  background-color: #FCF9F3;
+  border: 1px solid var(--paper-rule);
+  outline: 1px solid var(--paper-rule);
+  outline-offset: -8px;
+  padding: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.seating-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.seating-tile {
+  position: relative;
+  border: 1px solid var(--paper-rule);
+  padding: 0.95rem 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  background-color: #FFFFFF;
+  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+}
+
+.seating-tile input { position: absolute; opacity: 0; }
+.seating-tile:has(input:checked) {
+  border-color: var(--wine);
+  background-color: #F6ECEC;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.time-opt {
+  position: relative;
+  border: 1px solid var(--paper-rule);
+  padding: 0.65rem 0.35rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  background-color: #FFFFFF;
+}
+
+.time-opt input { position: absolute; opacity: 0; }
+.time-opt:has(input:checked) {
+  background-color: var(--wine);
+  border-color: var(--wine);
+  color: #FFFFFF;
+}
+
+.form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.r-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.r-field--full { grid-column: 1 / -1; }
+.r-field label { font-size: var(--text-sm); font-weight: 600; }
+
+.r-field input,
+.r-field select,
+.r-field textarea {
+  border: 1px solid var(--paper-rule);
+  background-color: #FFFFFF;
+  padding: 0.72rem 0.85rem;
+  border-radius: 0;
+}
+
+.r-field input:focus,
+.r-field select:focus,
+.r-field textarea:focus {
+  outline: none;
+  border-color: var(--wine);
+}
+
+.r-field textarea { min-height: 92px; resize: vertical; }
+
+.reserve-summary {
+  background-color: var(--oat);
+  border: 1px solid var(--paper-rule);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.sum-line {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--paper-rule);
+  font-size: var(--text-sm);
+}
+
+.confirm-note {
+  background-color: #FCF9F3;
+  border: 1px solid var(--wine);
+  padding: 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.confirm-note[hidden] { display: none; }
+
+/* Centered Literary Restaurant Footer */
+.dine-footer {
+  background-color: var(--peat);
+  color: rgba(246, 241, 231, 0.78);
+  padding: clamp(5rem, 8vw, 7rem) var(--gutter) 2.75rem;
+  text-align: center;
+  border-top: 1px solid rgba(181, 148, 91, 0.3);
+}
+
+.dine-footer__inner {
+  width: min(100%, 820px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.dine-footer__wordmark {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 0.16em;
+  color: var(--parchment);
+  text-transform: uppercase;
+}
+
+.dine-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  font-size: var(--text-sm);
+}
+
+.dine-footer__nav a:hover { color: var(--brass); }
+
+.dine-footer__bottom {
+  width: 100%;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(246, 241, 231, 0.12);
+  font-size: var(--text-sm);
+  color: rgba(246, 241, 231, 0.56);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+}
+
+@media (max-width: 900px) {
+  .pantry-trio,
+  .cellar-split,
+  .reserve-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .time-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .masthead__inner {
+    grid-template-columns: 1fr auto;
+  }
+  .masthead__left,
+  .masthead__right { display: none; }
+  .masthead__wordmark { font-size: 1.8rem; }
+  .mob-trigger { display: inline-flex; }
+
+  .seating-options,
+  .form-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .dish-row__name {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

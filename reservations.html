@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations · Lepp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <nav class="masthead__left" aria-label="Left links">
+        <a class="masthead__link" href="menu.html" data-i18n="nav.menu">Menu</a>
+        <a class="masthead__link" href="index.html#cellar" data-i18n="nav.cellar">Private cellar</a>
+      </nav>
+      <a class="masthead__wordmark" href="index.html">Lepp</a>
+      <div class="masthead__right">
+        <div class="lang-wine" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <span style="color:rgba(246,241,231,0.3);">/</span>
+          <button type="button" data-lang-btn="et" aria-pressed="false">ET</button>
+        </div>
+        <a class="masthead__link" href="reservations.html" aria-current="page" data-i18n="nav.reserve">Reserve</a>
+      </div>
+      <button type="button" class="mob-trigger" data-mob-open aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mob-sheet" data-mob-sheet role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div class="mob-sheet__top"><span class="masthead__wordmark">Lepp</span><button type="button" class="mob-trigger" style="display:inline-flex;" data-mob-close>Close</button></div>
+    <nav class="mob-sheet__links">
+      <a href="index.html">Home</a>
+      <a href="menu.html" data-i18n="nav.menu">Menu</a>
+      <a href="reservations.html" data-i18n="nav.reserve">Reserve</a>
+    </nav>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <div class="lang-wine" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <span style="color:rgba(246,241,231,0.3);">/</span>
+        <button type="button" data-lang-btn="et" aria-pressed="false">ET</button>
+      </div>
+      <p class="meta" style="text-align:center;color:rgba(246,241,231,0.68);">Posti 42, Haapsalu</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-band">
+      <h1 class="d-page" data-i18n="reserve.title">Reserve a table</h1>
+      <p data-i18n="reserve.sub">Evening seatings Wednesday to Saturday and relaxed Sunday lunches in Haapsalu.</p>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="reserve-grid">
+          <div>
+            <form class="reserve-paper" data-res-form>
+              <fieldset style="border:0;padding:0;margin:0;">
+                <legend class="d-item" style="margin-bottom:0.85rem;">Choose seating</legend>
+                <div class="seating-options">
+                  <label class="seating-tile"><input type="radio" name="seating" value="dining" data-label="Dining room" checked><strong>Dining room</strong><div class="meta">2 to 6 guests</div></label>
+                  <label class="seating-tile"><input type="radio" name="seating" value="counter" data-label="Chef's fire counter"><strong>Fire counter</strong><div class="meta">Open hearth view</div></label>
+                  <label class="seating-tile"><input type="radio" name="seating" value="cellar" data-label="Private oak cellar"><strong>Oak cellar</strong><div class="meta">8 to 14 guests</div></label>
+                </div>
+              </fieldset>
+
+              <div class="form-pair">
+                <div class="r-field">
+                  <label for="res-guests">Guests</label>
+                  <select id="res-guests">
+                    <option>2 guests</option>
+                    <option>3 guests</option>
+                    <option>4 guests</option>
+                    <option>6 guests</option>
+                    <option>Private group (8 to 14)</option>
+                  </select>
+                </div>
+                <div class="r-field">
+                  <label for="res-date">Preferred date</label>
+                  <input id="res-date" type="date" value="2027-01-08">
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <strong class="d-item">Seating time</strong>
+                <div class="time-grid">
+                  <label class="time-opt"><input type="radio" name="time" value="17:30"><span>17:30</span></label>
+                  <label class="time-opt"><input type="radio" name="time" value="18:15"><span>18:15</span></label>
+                  <label class="time-opt"><input type="radio" name="time" value="19:00" checked><span>19:00</span></label>
+                  <label class="time-opt"><input type="radio" name="time" value="19:45"><span>19:45</span></label>
+                  <label class="time-opt"><input type="radio" name="time" value="20:30"><span>20:30</span></label>
+                  <label class="time-opt"><input type="radio" name="time" value="21:15"><span>21:15</span></label>
+                </div>
+              </div>
+
+              <div class="form-pair">
+                <div class="r-field"><label for="res-name">Full name</label><input id="res-name" type="text" placeholder="Mari Sepp" required></div>
+                <div class="r-field"><label for="res-phone">Phone</label><input id="res-phone" type="tel" placeholder="+372 5123 7711" required></div>
+                <div class="r-field r-field--full"><label for="res-email">Email</label><input id="res-email" type="email" placeholder="mari@example.ee" required></div>
+                <div class="r-field r-field--full"><label for="res-note">Allergies or occasion (optional)</label><textarea id="res-note" placeholder="Vegetarian menu preference, anniversary, or wine pairing interest."></textarea></div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:0.75rem;">
+                <button type="submit" class="btn-dine btn-dine--wine">Confirm reservation request</button>
+                <span class="meta">Concept preview: confirmation displays locally without transmitting data.</span>
+              </div>
+            </form>
+
+            <div class="confirm-note" data-res-done hidden>
+              <span class="brass-rule" aria-hidden="true"></span>
+              <h2 class="d-heading">We look forward to welcoming you</h2>
+              <p class="prose" data-summary></p>
+              <p class="meta">Booking reference: <strong class="tabular" data-ref></strong></p>
+              <button type="button" class="btn-dine btn-dine--ink" data-res-reset>Change reservation</button>
+            </div>
+          </div>
+
+          <aside class="reserve-summary">
+            <h2 class="d-item">Table details</h2>
+            <div class="sum-line"><span>Seating</span><strong data-s-room>Main dining room</strong></div>
+            <div class="sum-line"><span>Party</span><strong data-s-guests>2 guests</strong></div>
+            <div class="sum-line"><span>Date</span><strong class="tabular" data-s-date>2027-01-08</strong></div>
+            <div class="sum-line" style="border-bottom:0;"><span>Time</span><strong class="tabular" data-s-time>19:00</strong></div>
+            <div style="border-top:1px solid var(--paper-rule);padding-top:1.15rem;">
+              <p class="meta"><strong>Posti 42, Haapsalu</strong></p>
+              <p class="meta">Four-minute walk from Haapsalu Promenade. Evening street parking is free.</p>
+              <p class="meta" style="margin-top:0.5rem;">Same-day table? Call <a href="tel:+3724723420" style="text-decoration:underline;">+372 472 3420</a>.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dine-footer">
+    <div class="dine-footer__inner">
+      <a class="dine-footer__wordmark" href="index.html">Lepp</a>
+      <nav class="dine-footer__nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reservations</a>
+      </nav>
+      <p class="meta" style="color:rgba(246,241,231,0.72);">Posti 42, Haapsalu · +372 472 3420</p>
+      <div class="dine-footer__bottom">
+        <span>© 2027 Lepp Restoran</span>
+        <span>Concept study.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

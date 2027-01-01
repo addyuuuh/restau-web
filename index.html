@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lepp · Alder-fire dining room in Haapsalu</title>
+  <meta name="description" content="Seasonal Estonian tasting plates, hearth sourdough, and low-intervention wines served Wednesday to Sunday in Haapsalu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Symmetrical Centered Literary Masthead -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <nav class="masthead__left" aria-label="Left links">
+        <a class="masthead__link" href="menu.html" data-i18n="nav.menu">Menu</a>
+        <a class="masthead__link" href="#cellar" data-i18n="nav.cellar">Private cellar</a>
+      </nav>
+
+      <a class="masthead__wordmark" href="index.html" aria-label="Lepp home">Lepp</a>
+
+      <div class="masthead__right">
+        <div class="lang-wine" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <span style="color:rgba(246,241,231,0.3);">/</span>
+          <button type="button" data-lang-btn="et" aria-pressed="false">ET</button>
+        </div>
+        <a class="masthead__link" href="reservations.html" data-i18n="nav.reserve">Reserve</a>
+      </div>
+
+      <button type="button" class="mob-trigger" data-mob-open aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mob-sheet" data-mob-sheet role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div class="mob-sheet__top">
+      <span class="masthead__wordmark">Lepp</span>
+      <button type="button" class="mob-trigger" style="display:inline-flex;" data-mob-close>Close</button>
+    </div>
+    <nav class="mob-sheet__links">
+      <a href="index.html">Home</a>
+      <a href="menu.html" data-i18n="nav.menu">Menu</a>
+      <a href="#cellar" data-i18n="nav.cellar">Private cellar</a>
+      <a href="reservations.html" data-i18n="nav.reserve">Reserve</a>
+    </nav>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <div class="lang-wine" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <span style="color:rgba(246,241,231,0.3);">/</span>
+        <button type="button" data-lang-btn="et" aria-pressed="false">ET</button>
+      </div>
+      <p class="meta" style="text-align:center;color:rgba(246,241,231,0.68);">Posti 42, Haapsalu · +372 472 3420</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Double-Hairline Candlelit Dining Cover Hero -->
+    <section class="cover-hero">
+      <img class="cover-hero__bg" src="assets/images/hero-dining.jpg" alt="Candlelit dining room table set with taper candles, wine bottles, fruit, and warm wall sconces">
+      <div class="cover-frame">
+        <div class="cover-frame__inner">
+          <!-- Bespoke brass woodcut botanical alder-branch & hearth emblem -->
+          <svg class="cover-emblem" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke-opacity="0.45"/>
+            <path d="M60 98 C58 72 60 44 62 20" stroke-linecap="round"/>
+            <!-- Alder leaves -->
+            <path d="M59 76 C44 74 34 62 36 48 C48 52 58 62 59 76 Z"/>
+            <path d="M60 62 C76 60 86 48 84 34 C72 38 62 48 60 62 Z"/>
+            <path d="M60 44 C48 40 42 30 46 20 C56 26 60 35 60 44 Z"/>
+            <!-- Small alder cones -->
+            <ellipse cx="44" cy="82" rx="4.5" ry="6.5" transform="rotate(-22 44 82)"/>
+            <ellipse cx="76" cy="74" rx="4.5" ry="6.5" transform="rotate(24 76 74)"/>
+            <!-- Rising hearth arc -->
+            <path d="M34 98 H86" stroke-opacity="0.55"/>
+          </svg>
+
+          <h1 class="d-hero" data-i18n="hero.title">Alder-fire cooking from the Baltic coast</h1>
+          <p class="cover-hero__sub" data-i18n="hero.sub">Seasonal Estonian tasting plates, hearth sourdough, and low-intervention wines served Wednesday to Sunday in Haapsalu.</p>
+          <a class="btn-dine" href="reservations.html" data-i18n="hero.cta">Reserve a table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Burgundy Wine Hours & Location Ribbon -->
+    <div class="wine-ribbon">
+      <div class="wine-ribbon__inner tabular">
+        <span>Wed to Sat 17:30 to 23:00</span>
+        <span>Sun lunch 12:30 to 16:00</span>
+        <span>Posti 42, Haapsalu</span>
+        <a href="tel:+3724723420">+372 472 3420</a>
+      </div>
+    </div>
+
+    <!-- Single-Column Monograph Story + Pantry Trio -->
+    <section class="section">
+      <div class="narrow">
+        <div class="story-center">
+          <h2 class="d-heading">A small dining room shaped by smoke, sea salt, and Estonia's short harvest</h2>
+          <span class="brass-rule" aria-hidden="true"></span>
+          <p class="prose">Every evening begins with warm sourdough pulled from the stone deck at three o'clock and sweet alder wood burning down to quiet red coals. We work directly with two day-boat fishermen along the western coast, small grain mills in Lääne-Viru, and foragers who bring chanterelles, meadowsweet, and wild sea buckthorn.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="pantry-trio">
+          <div class="pantry-item">
+            <img class="pantry-item__photo" src="assets/images/dish-nordic.jpg" alt="Plated seasonal Nordic dish with shaved fennel and toasted seeds in dark stoneware">
+            <h3 class="d-item">Seasonal coastal plates</h3>
+            <p class="meta">Flounder, perch, and sea trout landed each morning and cooked over coals.</p>
+          </div>
+          <div class="pantry-item">
+            <img class="pantry-item__photo" src="assets/images/sourdough.jpg" alt="Freshly baked crusty sourdough loaves and hearth rolls on parchment">
+            <h3 class="d-item">Hearth sourdough</h3>
+            <p class="meta">Organic rye and wheat loaves pulled warm from the stone deck every afternoon.</p>
+          </div>
+          <div class="pantry-item">
+            <img class="pantry-item__photo" src="assets/images/wine-pour.jpg" alt="Deep red natural wine pouring into a crystal glass">
+            <h3 class="d-item">Natural cellar and tonics</h3>
+            <p class="meta">Low-intervention European bottles alongside house-fermented birch infusions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Double-Ruled Printed Paper Menu Card -->
+    <section class="section section--oat" id="menu-preview">
+      <div class="container">
+        <div class="menu-sheet">
+          <div class="menu-sheet__head">
+            <h2 class="d-heading">From the kitchen this week</h2>
+            <p class="meta">Prices in euros. Our menu shifts gently as fishermen and growers deliver.</p>
+          </div>
+
+          <div class="menu-tabs" role="tablist" aria-label="Menu sections" data-menu-group="home-dishes">
+            <button type="button" class="menu-tab" role="tab" aria-selected="true" data-tab="tasting">Tasting menu</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="evening">Evening plates</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="wine">Cellar and glass</button>
+          </div>
+
+          <div class="dish-list" id="home-dishes">
+            <div class="dish-row" data-course="tasting">
+              <div class="dish-row__top"><span class="dish-row__name">Seven-course coastal tasting</span><span class="dish-row__dots"></span><span class="dish-row__price">€78</span></div>
+              <p class="dish-row__desc">Hearth bread, two cold sea starters, ember-roasted root, day-boat fish, venison loin, and sea buckthorn tart.</p>
+            </div>
+            <div class="dish-row" data-course="tasting">
+              <div class="dish-row__top"><span class="dish-row__name">Garden and cellar tasting (vegetarian)</span><span class="dish-row__dots"></span><span class="dish-row__price">€68</span></div>
+              <p class="dish-row__desc">Charred leek, fermented chanterelle broth, salt-baked celeriac, smoked curd, and toasted rye ice cream.</p>
+            </div>
+            <div class="dish-row" data-course="tasting">
+              <div class="dish-row__top"><span class="dish-row__name">Sommelier wine pairing</span><span class="dish-row__dots"></span><span class="dish-row__price">€48</span></div>
+              <p class="dish-row__desc">Five pours selected from cool-climate grower estates across Austria, Jura, and Alsace.</p>
+            </div>
+            <div class="dish-row" data-course="tasting">
+              <div class="dish-row__top"><span class="dish-row__name">Botanical non-alcoholic pairing</span><span class="dish-row__dots"></span><span class="dish-row__price">€32</span></div>
+              <p class="dish-row__desc">Five house-fermented teas, smoked apple shrubs, and pine-needle infusions.</p>
+            </div>
+
+            <div class="dish-row" data-course="evening" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Hearth sourdough and cultured butter</span><span class="dish-row__dots"></span><span class="dish-row__price">€9</span></div>
+              <p class="dish-row__desc">Warm organic rye boule, whipped Saaremaa cream butter, flaky sea salt.</p>
+            </div>
+            <div class="dish-row" data-course="evening" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Smoked Baltic sprat on potato flatbread</span><span class="dish-row__dots"></span><span class="dish-row__price">€14</span></div>
+              <p class="dish-row__desc">Pickled shallot, dill oil, crisp buckwheat.</p>
+            </div>
+            <div class="dish-row" data-course="evening" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Alder-grilled Baltic flounder</span><span class="dish-row__dots"></span><span class="dish-row__price">€29</span></div>
+              <p class="dish-row__desc">Brown butter capers, blistered fennel, charred lemon.</p>
+            </div>
+            <div class="dish-row" data-course="evening" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Ember-roasted celeriac</span><span class="dish-row__dots"></span><span class="dish-row__price">€22</span></div>
+              <p class="dish-row__desc">Roasted hazelnut emulsion, pickled spruce tips, chanterelle glaze.</p>
+            </div>
+
+            <div class="dish-row" data-course="wine" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Crémant d'Alsace Brut Nature</span><span class="dish-row__dots"></span><span class="dish-row__price">€11 / €58</span></div>
+              <p class="dish-row__desc">Crisp chalk, bruised pear, fine steady bead.</p>
+            </div>
+            <div class="dish-row" data-course="wine" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Grüner Veltliner Kamptal 2024</span><span class="dish-row__dots"></span><span class="dish-row__price">€10 / €52</span></div>
+              <p class="dish-row__desc">White pepper, green apple skin, bright coastal acidity.</p>
+            </div>
+            <div class="dish-row" data-course="wine" hidden>
+              <div class="dish-row__top"><span class="dish-row__name">Pinot Noir Spätburgunder Baden 2023</span><span class="dish-row__dots"></span><span class="dish-row__price">€12 / €64</span></div>
+              <p class="dish-row__desc">Wild sour cherry, subtle cedar smoke, silky finish.</p>
+            </div>
+          </div>
+
+          <div class="menu-sheet__foot">
+            <span class="meta">Allergies and dietary requests warmly accommodated with advance note.</span>
+            <a class="btn-dine btn-dine--ink" href="menu.html">Full printed menu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Oak Cellar Section -->
+    <section class="section" id="cellar">
+      <div class="container">
+        <div class="cellar-split">
+          <div class="cellar-art" aria-hidden="true">
+            <svg viewBox="0 0 540 340" width="540" height="340">
+              <rect width="540" height="340" fill="#1D1815"/>
+              <rect x="20" y="20" width="500" height="300" fill="none" stroke="rgba(181,148,91,0.3)" stroke-width="1"/>
+              <!-- Overhead view of 14-seat long oak cellar table -->
+              <rect x="96" y="128" width="348" height="84" fill="#3B2E26" stroke="#B5945B" stroke-width="1.5"/>
+              <!-- Taper candles glowing softly down the center -->
+              <circle cx="176" cy="170" r="14" fill="rgba(181,148,91,0.18)"/>
+              <circle cx="176" cy="170" r="3" fill="#E8CA8C"/>
+              <circle cx="270" cy="170" r="14" fill="rgba(181,148,91,0.18)"/>
+              <circle cx="270" cy="170" r="3" fill="#E8CA8C"/>
+              <circle cx="364" cy="170" r="14" fill="rgba(181,148,91,0.18)"/>
+              <circle cx="364" cy="170" r="3" fill="#E8CA8C"/>
+              <!-- Minimalist chair arcs along both sides -->
+              <g stroke="rgba(246,241,231,0.45)" stroke-width="1.3" fill="none">
+                <circle cx="128" cy="108" r="10"/><circle cx="185" cy="108" r="10"/><circle cx="242" cy="108" r="10"/><circle cx="298" cy="108" r="10"/><circle cx="355" cy="108" r="10"/><circle cx="412" cy="108" r="10"/>
+                <circle cx="128" cy="232" r="10"/><circle cx="185" cy="232" r="10"/><circle cx="242" cy="232" r="10"/><circle cx="298" cy="232" r="10"/><circle cx="355" cy="232" r="10"/><circle cx="412" cy="232" r="10"/>
+                <circle cx="72" cy="170" r="10"/><circle cx="468" cy="170" r="10"/>
+              </g>
+              <text x="270" y="284" fill="#B5945B" font-family="Cormorant Garamond, serif" font-size="16" font-style="italic" text-anchor="middle">Private Oak Cellar · 8 to 14 guests</text>
+            </svg>
+          </div>
+          <div class="cellar-copy">
+            <h2 class="d-heading">Gather around the long oak table downstairs</h2>
+            <p class="prose">Beneath our main dining room sits a limestone vault lined with cellar bottles and one solid Estonian oak table for eight to fourteen guests. Ideal for birthdays, team dinners, and unhurried family celebrations with a shared fire-roasted menu.</p>
+            <a class="btn-dine btn-dine--wine" href="reservations.html?room=cellar">Inquire for the cellar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Centered Literary Footer -->
+  <footer class="dine-footer">
+    <div class="dine-footer__inner">
+      <a class="dine-footer__wordmark" href="index.html">Lepp</a>
+      <nav class="dine-footer__nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reservations</a>
+        <a href="reservations.html?room=cellar">Private cellar</a>
+      </nav>
+      <p class="meta" style="color:rgba(246,241,231,0.72);">Posti 42, Haapsalu · +372 472 3420 · Wed to Sat 17:30 to 23:00 · Sun 12:30 to 16:00</p>
+      <div class="dine-footer__bottom">
+        <span>© 2027 Lepp Restoran</span>
+        <span>Concept study.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

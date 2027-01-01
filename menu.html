@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu · Lepp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <nav class="masthead__left" aria-label="Left links">
+        <a class="masthead__link" href="menu.html" aria-current="page" data-i18n="nav.menu">Menu</a>
+        <a class="masthead__link" href="index.html#cellar" data-i18n="nav.cellar">Private cellar</a>
+      </nav>
+      <a class="masthead__wordmark" href="index.html">Lepp</a>
+      <div class="masthead__right">
+        <div class="lang-wine" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <span style="color:rgba(246,241,231,0.3);">/</span>
+          <button type="button" data-lang-btn="et" aria-pressed="false">ET</button>
+        </div>
+        <a class="masthead__link" href="reservations.html" data-i18n="nav.reserve">Reserve</a>
+      </div>
+      <button type="button" class="mob-trigger" data-mob-open aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mob-sheet" data-mob-sheet role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <div class="mob-sheet__top"><span class="masthead__wordmark">Lepp</span><button type="button" class="mob-trigger" style="display:inline-flex;" data-mob-close>Close</button></div>
+    <nav class="mob-sheet__links">
+      <a href="index.html">Home</a>
+      <a href="menu.html" data-i18n="nav.menu">Menu</a>
+      <a href="reservations.html" data-i18n="nav.reserve">Reserve</a>
+    </nav>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:1rem;">
+      <div class="lang-wine" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        <span style="color:rgba(246,241,231,0.3);">/</span>
+        <button type="button" data-lang-btn="et" aria-pressed="false">ET</button>
+      </div>
+      <p class="meta" style="text-align:center;color:rgba(246,241,231,0.68);">Posti 42, Haapsalu</p>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-band">
+      <h1 class="d-page" data-i18n="menu.title">Seasonal menu</h1>
+      <p data-i18n="menu.sub">Written fresh with day-boat Baltic catch, autumn roots, and cellar preserves.</p>
+    </section>
+
+    <section class="section section--oat">
+      <div class="container">
+        <div class="menu-sheet">
+          <div class="menu-tabs" role="tablist" aria-label="Filter menu" data-menu-group="full-menu">
+            <button type="button" class="menu-tab" role="tab" aria-selected="true" data-tab="all">Full menu</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="veg">Vegetarian</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="gf">Gluten-free</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-tab="wine">Wine and cellar</button>
+          </div>
+
+          <div class="dish-list" id="full-menu">
+            <div class="dish-row" data-course="veg">
+              <div class="dish-row__top"><span class="dish-row__name">Hearth sourdough and cultured butter</span><span class="dish-row__dots"></span><span class="dish-row__price">€9</span></div>
+              <p class="dish-row__desc">Warm organic rye boule, whipped Saaremaa cream butter, sea salt. (V)</p>
+            </div>
+            <div class="dish-row" data-course="gf">
+              <div class="dish-row__top"><span class="dish-row__name">Smoked Baltic sprat, pickled shallot</span><span class="dish-row__dots"></span><span class="dish-row__price">€14</span></div>
+              <p class="dish-row__desc">Crisp potato flatbread, dill oil, toasted buckwheat. (GF)</p>
+            </div>
+            <div class="dish-row" data-course="veg gf">
+              <div class="dish-row__top"><span class="dish-row__name">Charred leek and smoked curd</span><span class="dish-row__dots"></span><span class="dish-row__price">€15</span></div>
+              <p class="dish-row__desc">Warm chanterelle broth, green juniper oil, pickled mustard seed. (V, GF)</p>
+            </div>
+            <div class="dish-row" data-course="gf">
+              <div class="dish-row__top"><span class="dish-row__name">Alder-grilled Baltic flounder</span><span class="dish-row__dots"></span><span class="dish-row__price">€29</span></div>
+              <p class="dish-row__desc">Brown butter capers, blistered fennel, charred lemon. (GF)</p>
+            </div>
+            <div class="dish-row" data-course="gf">
+              <div class="dish-row__top"><span class="dish-row__name">Dry-aged Estonian venison loin</span><span class="dish-row__dots"></span><span class="dish-row__price">€34</span></div>
+              <p class="dish-row__desc">Blackcurrant jus, salt-baked beet, crispy sage. (GF)</p>
+            </div>
+            <div class="dish-row" data-course="veg gf">
+              <div class="dish-row__top"><span class="dish-row__name">Ember-roasted celeriac</span><span class="dish-row__dots"></span><span class="dish-row__price">€22</span></div>
+              <p class="dish-row__desc">Hazelnut emulsion, pickled spruce tips, mushroom glaze. (V, GF)</p>
+            </div>
+            <div class="dish-row" data-course="veg">
+              <div class="dish-row__top"><span class="dish-row__name">Sea buckthorn curd tart</span><span class="dish-row__dots"></span><span class="dish-row__price">€12</span></div>
+              <p class="dish-row__desc">Toasted oat crust, juniper meringue, raw honey. (V)</p>
+            </div>
+            <div class="dish-row" data-course="veg gf">
+              <div class="dish-row__top"><span class="dish-row__name">Roasted rye ice cream</span><span class="dish-row__dots"></span><span class="dish-row__price">€10</span></div>
+              <p class="dish-row__desc">Warm plum compote, brown-butter crumble. (V, GF)</p>
+            </div>
+            <div class="dish-row" data-course="wine gf">
+              <div class="dish-row__top"><span class="dish-row__name">Crémant d'Alsace Brut Nature</span><span class="dish-row__dots"></span><span class="dish-row__price">€11 / €58</span></div>
+              <p class="dish-row__desc">Fine chalky sparkle, bruised orchard pear.</p>
+            </div>
+            <div class="dish-row" data-course="wine gf">
+              <div class="dish-row__top"><span class="dish-row__name">Grüner Veltliner Kamptal 2024</span><span class="dish-row__dots"></span><span class="dish-row__price">€10 / €52</span></div>
+              <p class="dish-row__desc">White pepper, crisp apple skin, bright finish.</p>
+            </div>
+            <div class="dish-row" data-course="wine gf">
+              <div class="dish-row__top"><span class="dish-row__name">Birch sap and smoked apple shrub</span><span class="dish-row__dots"></span><span class="dish-row__price">€8</span></div>
+              <p class="dish-row__desc">Zero-alcohol house ferment served chilled in crystal.</p>
+            </div>
+          </div>
+
+          <div class="menu-sheet__foot">
+            <span class="meta">V = Vegetarian · GF = Gluten-free. Seven-course tasting €78.</span>
+            <a class="btn-dine btn-dine--wine" href="reservations.html">Reserve a table</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dine-footer">
+    <div class="dine-footer__inner">
+      <a class="dine-footer__wordmark" href="index.html">Lepp</a>
+      <nav class="dine-footer__nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservations.html">Reservations</a>
+      </nav>
+      <p class="meta" style="color:rgba(246,241,231,0.72);">Posti 42, Haapsalu · +372 472 3420</p>
+      <div class="dine-footer__bottom">
+        <span>© 2027 Lepp Restoran</span>
+        <span>Concept study.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
